@@ -2,8 +2,7 @@
 ### Installing the Server Keycloak
 > You can install the server on Linux or Windows. The server download ZIP file contains the scripts and binaries to run the Keycloak server.
 
-Procedure
-Download keycloak-15.0.2.[zip|tar.gz] from Keycloak downloads.
+You should download keycloak from https://www.keycloak.org/downloads.
 
 Place the file in a directory you choose.
 
@@ -35,5 +34,9 @@ $ cd bin
 $ ./standalone.sh
 ### Windows
 > ...\bin\standalone.bat
-1) Create your realm. Choose your Default Signature Algorithm. Be careful with the choice of the algorithm, because if you use, for example, a symmetric encryption algorithm, and the token has an asymmetric one, this will lead to errors. In my example I will be use RS256. 
-Set frontend url
+##Instruction
+1) Create your realm.
+![](https://www.keycloak.org/resources/images/guides/add-realm.png)
+Choose your Default Signature Algorithm. Be careful with the choice of the algorithm, because if you use, for example, a symmetric encryption algorithm, and the token has an asymmetric one, this will lead to errors. In my example I will be use RS256. 
+
+2) create your client

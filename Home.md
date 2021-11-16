@@ -40,4 +40,11 @@ Choose your Default Signature Algorithm. Be careful with the choice of the algor
 
 ![](https://www.keycloak.org/resources/images/guides/add-realm.png)
 
-### 2) create your client
+### 2) Create your client 
+
+![](https://www.keycloak.org/resources/images/guides/add-client.png)
+
+* Set valid Redirect URIs to your app, or only * (don't do this in prod)
+* Set Browser Flow: browser
+* Set Direct Grant Flow: dirent grant
+* Set Access Token Lifespan: (Lifespan of refresh should be bigger then access token

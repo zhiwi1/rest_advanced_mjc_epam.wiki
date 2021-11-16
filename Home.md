@@ -1,5 +1,5 @@
-## Welcome to the rest_advanced_mjc_epam wiki!
-### Installing the Server Keycloak
+# Welcome to the rest_advanced_mjc_epam wiki!
+## Installing the Server Keycloak
 > You can install the server on Linux or Windows. The server download ZIP file contains the scripts and binaries to run the Keycloak server.
 
 You should download keycloak from https://www.keycloak.org/downloads.

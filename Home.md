@@ -1,2 +1,39 @@
 ## Welcome to the rest_advanced_mjc_epam wiki!
-### 1) Create your realm. Choose your Default Signature Algorithm. Be careful with the choice of the algorithm, because if you use, for example, a symmetric encryption algorithm, and the token has an asymmetric one, this will lead to errors. In my example I will be use RS256.
+###Installing the Server
+You can install the server on Linux or Windows. The server download ZIP file contains the scripts and binaries to run the Keycloak server.
+
+Procedure
+Download keycloak-15.0.2.[zip|tar.gz] from Keycloak downloads.
+
+Place the file in a directory you choose.
+
+Unpack the ZIP file using the appropriate unzip utility, such as unzip, tar, or Expand-Archive.
+
+###Linux/Unix
+$ unzip keycloak-15.0.2.zip
+
+or
+
+$ tar -xvzf keycloak-15.0.2.tar.gz
+###Windows
+> Expand-Archive -Path 'C:Downloads\keycloak-15.0.2.zip' -DestinationPath 'C:\Downloads'
+Edit this section
+Report an issue
+Starting the Keycloak server
+You start the server on the system where you installed it.
+
+###Prerequisites
+You saw no errors during the Keycloak server installation.
+
+###Procedure
+Go to the bin directory of the server distribution.
+
+Run the standalone boot script.
+
+###Linux/Unix
+$ cd bin
+$ ./standalone.sh
+###Windows
+> ...\bin\standalone.bat
+1) Create your realm. Choose your Default Signature Algorithm. Be careful with the choice of the algorithm, because if you use, for example, a symmetric encryption algorithm, and the token has an asymmetric one, this will lead to errors. In my example I will be use RS256. 
+Set frontend url

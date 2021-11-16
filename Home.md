@@ -8,16 +8,16 @@ Place the file in a directory you choose.
 
 Unpack the ZIP file using the appropriate unzip utility, such as unzip, tar, or Expand-Archive.
 
-### Linux/Unix
-$ unzip keycloak-15.0.2.zip
+Linux/Unix:
+> $ unzip keycloak-15.0.2.zip 
 
 or
 
-$ tar -xvzf keycloak-15.0.2.tar.gz
-### Windows
-Expand-Archive -Path 'C:Downloads\keycloak-15.0.2.zip' -DestinationPath 'C:\Downloads'
-Edit this section
-Report an issue
+> $ tar -xvzf keycloak-15.0.2.tar.gz 
+
+Windows:
+Expand-Archive -Path 'C:Downloads\keycloak-{your version}.zip' -DestinationPath '{your_path}'
+
 Starting the Keycloak server
 You start the server on the system where you installed it.
 
@@ -35,9 +35,9 @@ Linux/Unix:
 Windows:
 > ...\bin\standalone.bat 
 ##Instruction
-1) Create your realm.
+### 1) Create your realm.
 Choose your Default Signature Algorithm. Be careful with the choice of the algorithm, because if you use, for example, a symmetric encryption algorithm, and the token has an asymmetric one, this will lead to errors. In my example I will be use RS256. 
 
 ![](https://www.keycloak.org/resources/images/guides/add-realm.png)
 
-2) create your client
+### 2) create your client

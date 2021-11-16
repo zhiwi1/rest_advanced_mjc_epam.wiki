@@ -1,1 +1,2 @@
 ## Welcome to the rest_advanced_mjc_epam wiki!
+### 1) Create your realm. Choose your Default Signature Algorithm. Be careful with the choice of the algorithm, because if you use, for example, a symmetric encryption algorithm, and the token has an asymmetric one, this will lead to errors. In my example I will be use RS256.

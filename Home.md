@@ -9,13 +9,13 @@ Place the file in a directory you choose.
 
 Unpack the ZIP file using the appropriate unzip utility, such as unzip, tar, or Expand-Archive.
 
-###Linux/Unix
+### Linux/Unix
 $ unzip keycloak-15.0.2.zip
 
 or
 
 $ tar -xvzf keycloak-15.0.2.tar.gz
-###Windows
+### Windows
 > Expand-Archive -Path 'C:Downloads\keycloak-15.0.2.zip' -DestinationPath 'C:\Downloads'
 Edit this section
 Report an issue

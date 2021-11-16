@@ -29,10 +29,10 @@ Go to the bin directory of the server distribution.
 
 Run the standalone boot script.
 
-### Linux/Unix
-$ cd bin
-$ ./standalone.sh
-### Windows
+Linux/Unix:
+> $ cd bin
+> $ ./standalone.sh
+Windows:
 > ...\bin\standalone.bat
 ##Instruction
 1) Create your realm.

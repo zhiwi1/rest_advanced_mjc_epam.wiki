@@ -30,13 +30,14 @@ Go to the bin directory of the server distribution.
 Run the standalone boot script.
 
 Linux/Unix:
-> $ cd bin
-> $ ./standalone.sh
+> $ cd bin 
+> $ ./standalone.sh 
 Windows:
-> ...\bin\standalone.bat
+> ...\bin\standalone.bat 
 ##Instruction
 1) Create your realm.
 Choose your Default Signature Algorithm. Be careful with the choice of the algorithm, because if you use, for example, a symmetric encryption algorithm, and the token has an asymmetric one, this will lead to errors. In my example I will be use RS256. 
 
 ![](https://www.keycloak.org/resources/images/guides/add-realm.png)
+
 2) create your client

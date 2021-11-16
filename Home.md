@@ -1,6 +1,6 @@
 ## Welcome to the rest_advanced_mjc_epam wiki!
 ### Installing the Server Keycloak
-You can install the server on Linux or Windows. The server download ZIP file contains the scripts and binaries to run the Keycloak server.
+> You can install the server on Linux or Windows. The server download ZIP file contains the scripts and binaries to run the Keycloak server.
 
 Procedure
 Download keycloak-15.0.2.[zip|tar.gz] from Keycloak downloads.
@@ -16,7 +16,7 @@ or
 
 $ tar -xvzf keycloak-15.0.2.tar.gz
 ### Windows
-> Expand-Archive -Path 'C:Downloads\keycloak-15.0.2.zip' -DestinationPath 'C:\Downloads'
+Expand-Archive -Path 'C:Downloads\keycloak-15.0.2.zip' -DestinationPath 'C:\Downloads'
 Edit this section
 Report an issue
 Starting the Keycloak server

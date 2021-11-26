@@ -61,14 +61,16 @@ Then, we configure the server to use our brand new keystore and enable HTTPS.
 
 Enable HTTPS in Spring Boot
 To enable HTTPS for our Spring Boot application, let's open our application.yml file (or application.properties) and define the following properties:
- server:
-  ssl:
+
     key-store: classpath:keystore.p12
+
     key-store-password: password
+
     key-store-type: pkcs12
+
     key-alias: springboot
+
     key-password: password
-  port: 8443
 
 
 
@@ -87,7 +89,7 @@ When using Spring Security, we can configure it to automatically block any reque
 
 Let's create a SecurityConfig class to gather the security policies and configure the application to require a secure channel for all requests. We can also temporarily authorize all requests so we can focus on testing the HTTPS behaviour rather than the user authentication strategy.
 
-> @Configuration
+>  @Configuration
 public class SecurityConfig {
   @Bean
   SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
@@ -99,6 +101,7 @@ public class SecurityConfig {
       .build();
     }
 }
+
 
 Also you can only add only add this code in your security configuration
  >    @Override
@@ -126,11 +129,10 @@ The keystore can be in JKS or PKCS12 format. During the execution of this comman
 
 Now we can import our certificate into our client. Later, we'll see how to import the certificate into the JRE in case we need it to trust our application.
 
-####Make a browser trust an SSL certificate
+#### Make a browser trust an SSL certificate
 When using a keystore in the industry-standard PKCS12 format, we should be able to use it directly without extracting the certificate.
 
 I suggest you check the official guide on how to import a PKCS12 file into your specific client. On macOS, for example, we can directly import a certificate into the Keychain Access (which browsers like Safari, Firefox and Brave rely on to manage certificates).
-
 If deploying the application on localhost, we may need to do a further step from our browser: enabling insecure connections with localhost.
 
 In Firefox, we are shown an alert message. To access the application, we need to explicitly define an exception for it and make Firefox trust the certificate.
@@ -147,7 +149,8 @@ On macOS, it could be something like /Library/Java/JavaVirtualMachines/adoptopen
 
 Then, from our Terminal prompt, let's insert the following command (we might need to run it with administrator privileges by prefixing it with sudo):
 
-keytool -importcert -file myCertificate.crt -alias springboot -keystore $JDK_HOME/jre/lib/security/cacerts
+> keytool -importcert -file myCertificate.crt -alias springboot -keystore $JDK_HOME/jre/lib/security/cacerts
+
 We'll be asked to input the JRE keystore password. If you have never changed it, it should be the default one: changeit or changeme, depending on the operating system. Finally, keytool will ask if you want to trust this certificate: let's say yes.
 
 If everything went right, we'd see the message Certificate was added to keystore. Great!

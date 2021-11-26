@@ -112,9 +112,47 @@ Also you can only add only add this code in your security configuration
 For more information about how to configure SSL in Spring Boot, you can have a look at the Reference Guide. If you want to find out which properties are available to configure SSL, you can refer to the definition in the code-base.
 
 Congratulations! You have successfully enabled HTTPS in your Spring Boot application! Give it a try: run the application, open your browser, visit https://localhost:8443, and check if everything works as it should.
+### Distribute the SSL certificate to clients
+When using a self-signed SSL certificate, our browser won't trust our application and will warn the user that it's not secure. And that'll be the same with any other client.
 
+It's possible to make a client trust our application by providing it with our certificate.
+
+Extract an SSL certificate from a keystore
+We have stored our certificate inside a keystore, so we need to extract it. Again, keytool supports us very well:
+
+> keytool -export -keystore springboot.p12 -alias springboot -file myCertificate.crt
+
+The keystore can be in JKS or PKCS12 format. During the execution of this command, keytool will ask us for the keystore password that we set at the beginning of this tutorial (the extremely secure password).
+
+Now we can import our certificate into our client. Later, we'll see how to import the certificate into the JRE in case we need it to trust our application.
+
+####Make a browser trust an SSL certificate
+When using a keystore in the industry-standard PKCS12 format, we should be able to use it directly without extracting the certificate.
+
+I suggest you check the official guide on how to import a PKCS12 file into your specific client. On macOS, for example, we can directly import a certificate into the Keychain Access (which browsers like Safari, Firefox and Brave rely on to manage certificates).
+
+If deploying the application on localhost, we may need to do a further step from our browser: enabling insecure connections with localhost.
+
+In Firefox, we are shown an alert message. To access the application, we need to explicitly define an exception for it and make Firefox trust the certificate.
+
+In Brave, we can write the following URL in the search bar: brave://flags/#allow-insecure-localhost and activate the relative option.
+
+#### Import an SSL certificate inside the JRE keystore
+
+To make the JRE trust our certificate, we need to import it inside cacerts: the JRE trust store in charge of holding all certificates that can be trusted.
+
+First, we need to know the path to our JDK home. A quick way to find it, if we are using Eclipse or STS as our IDE, is by going to Preferences > Java > Installed JREs. If using IntelliJ IDEA, we can access this information by going to Project Structure > SDKs and look at the value of the JDK home path field.
+
+On macOS, it could be something like /Library/Java/JavaVirtualMachines/adoptopenjdk-16.jdk/Contents/Home. In the following, we'll refer to this location by using the placeholder $JDK_HOME.
+
+Then, from our Terminal prompt, let's insert the following command (we might need to run it with administrator privileges by prefixing it with sudo):
+
+keytool -importcert -file myCertificate.crt -alias springboot -keystore $JDK_HOME/jre/lib/security/cacerts
+We'll be asked to input the JRE keystore password. If you have never changed it, it should be the default one: changeit or changeme, depending on the operating system. Finally, keytool will ask if you want to trust this certificate: let's say yes.
+
+If everything went right, we'd see the message Certificate was added to keystore. Great!
 If you're using a self-signed certificate, you will probably get a security warning from the browser and need to authorize it to open the web page anyway.
-For localhost only
+####For localhost only
 Simply paste this in your chrome:
 
 chrome://flags/#allow-insecure-localhost

@@ -1,7 +1,7 @@
 ### Setting up HTTPS for Spring Boot requires two steps:
 
-__ Getting an SSL certificate; 
-__ Configuring SSL in Spring Boot. 
+1)Getting an SSL certificate; 
+2)Configuring SSL in Spring Boot. 
 We can generate an SSL certificate ourselves (self-signed certificate). Its use is intended just for development and testing purposes. In production, we should use a certificate issued by a trusted Certificate Authority (CA).
 
 In either case, we're going to see how to enable HTTPS in a Spring Boot application.
@@ -9,24 +9,23 @@ In either case, we're going to see how to enable HTTPS in a Spring Boot applicat
 ### Introduction
 In this tutorial, we're going to:
 
-Get an SSL certificate
-Generate a self-signed SSL certificate
-Use an existing SSL certificate
-Enable HTTPS in Spring Boot
-Redirect HTTP requests to HTTPS
-Distribute the SSL certificate to clients.
+1. Get an SSL certificate
+2. Generate a self-signed SSL certificate
+3. Use an existing SSL certificate
+4. Enable HTTPS in Spring Boot
+5. Distribute the SSL certificate to clients.
 If you don't already have a certificate, follow the step 1a. If you have already got an SSL certificate, you can follow the step 1b.
 
 Throughout this tutorial, I'll use the following technologies and tools:
 
-Java 11+
-Spring Boot 2.5+
-keytool
+1. Java 11+
+2. Spring Boot 2.5+
+3. keytool
 Keytool is a certificate management utility provided together with the JDK, so if you have the JDK installed, you should already have keytool available. To check it, try running the command keytool --help from your Terminal prompt. Note that if you are on Windows, you might need to launch it from the \bin folder. For more information about this utility, you can read the official documentation.
 
 On GitHub, you can find the source code for the application we are building in this tutorial.
 
-1a. Generate a self-signed SSL certificate
+### 1a. Generate a self-signed SSL certificate
 First of all, we need to generate a pair of cryptographic keys, use them to produce an SSL certificate and store it in a keystore. The keytool documentation defines a keystore as a database of "cryptographic keys, X.509 certificate chains, and trusted certificates".
 
 To enable HTTPS, we'll provide a Spring Boot application with this keystore containing the SSL certificate.
@@ -36,10 +35,10 @@ The two most common formats used for keystores are JKS, a proprietary format spe
 Generate an SSL certificate in a keystore
 Let's open our Terminal prompt and write the following command to create a JKS keystore:
 
-keytool -genkeypair -alias springboot -keyalg RSA -keysize 4096 -storetype JKS -keystore springboot.jks -validity 3650 -storepass password
+> keytool -genkeypair -alias springboot -keyalg RSA -keysize 4096 -storetype JKS -keystore springboot.jks -validity 3650 -storepass password
 To create a PKCS12 keystore, and we should, the command is the following:
 
-keytool -genkeypair -alias springboot -keyalg RSA -keysize 4096 -storetype PKCS12 -keystore springboot.p12 -validity 3650 -storepass password
+> keytool -genkeypair -alias springboot -keyalg RSA -keysize 4096 -storetype PKCS12 -keystore springboot.p12 -validity 3650 -storepass password
 Let's have a closer look at the command we just run:
 
 genkeypair: generates a key pair;

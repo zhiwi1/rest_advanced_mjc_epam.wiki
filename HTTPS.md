@@ -34,9 +34,11 @@ Generate an SSL certificate in a keystore
 Let's open our Terminal prompt and write the following command to create a JKS keystore:
 
 > keytool -genkeypair -alias springboot -keyalg RSA -keysize 4096 -storetype JKS -keystore springboot.jks -validity 3650 -storepass password
+
 To create a PKCS12 keystore, and we should, the command is the following:
 
 > keytool -genkeypair -alias springboot -keyalg RSA -keysize 4096 -storetype PKCS12 -keystore springboot.p12 -validity 3650 -storepass password
+
 Let's have a closer look at the command we just run:
 
 genkeypair: generates a key pair;

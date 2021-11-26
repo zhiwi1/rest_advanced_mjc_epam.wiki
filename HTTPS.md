@@ -21,7 +21,7 @@ Throughout this tutorial, I'll use the following technologies and tools:
 1. Java 11+
 2. Spring Boot 2.5+
 3. keytool
-Keytool is a certificate management utility provided together with the JDK, so if you have the JDK installed, you should already have keytool available. To check it, try running the command keytool --help from your Terminal prompt. Note that if you are on Windows, you might need to launch it from the \bin folder. For more information about this utility, you can read the official documentation.
+> Keytool is a certificate management utility provided together with the JDK, so if you have the JDK installed, you should already have keytool available. To check it, try running the command keytool --help from your Terminal prompt. Note that if you are on Windows, you might need to launch it from the \bin folder. For more information about this utility, you can read the official documentation.
 
 ### 1a. Generate a self-signed SSL certificate
 First of all, we need to generate a pair of cryptographic keys, use them to produce an SSL certificate and store it in a keystore. The keytool documentation defines a keystore as a database of "cryptographic keys, X.509 certificate chains, and trusted certificates".
@@ -51,3 +51,66 @@ Let's have a closer look at the command we just run:
 * storepass: a password for the keystore.
 
 When running the previous command, we will be asked to input some information, but we are free to skip all of it (just press Return to skip an option). When asked if the information is correct, we should type yes. Finally, we hit return to use the keystore password as key password as well.
+
+### 2. Enable HTTPS in Spring Boot
+Whether our keystore contains a self-signed certificate or one issued by a trusted Certificate Authority, we can now set up Spring Boot to accept requests over HTTPS instead of HTTP by using that certificate.
+
+The first thing to do is placing the keystore file inside the Spring Boot project. For testing purposes, we want to put it in the resources folder or the root folder. In production, you probably want to use a secret management solution to handle the keystore.
+
+Then, we configure the server to use our brand new keystore and enable HTTPS.
+
+Enable HTTPS in Spring Boot
+To enable HTTPS for our Spring Boot application, let's open our application.yml file (or application.properties) and define the following properties:
+
+> server:
+  ssl:
+    key-store: classpath:keystore.p12
+    key-store-password: password
+    key-store-type: pkcs12
+    key-alias: springboot
+    key-password: password
+  port: 8443
+
+
+### Configuring SSL in Spring Boot
+Let's have a closer look at the SSL configuration we have just defined in our Spring Boot application properties.
+
+* server.port: the port on which the server is listening. We have used 8443 rather than the default 8080 port.
+* server.ssl.key-store: the path to the key store that contains the SSL certificate. In our example, we want Spring Boot to look for it in the classpath.
+* server.ssl.key-store-password: the password used to access the key store.
+* server.ssl.key-store-type: the type of the key store (JKS or PKCS12).
+* server.ssl.key-alias: the alias that identifies the key in the key store.
+* server.ssl.key-password: the password used to access the key in the key store.
+
+### Redirect to HTTPS with Spring Security
+When using Spring Security, we can configure it to automatically block any request coming from a non-secure HTTP channel and redirect them to HTTPS.
+
+Let's create a SecurityConfig class to gather the security policies and configure the application to require a secure channel for all requests. We can also temporarily authorize all requests so we can focus on testing the HTTPS behaviour rather than the user authentication strategy.
+
+> @Configuration
+public class SecurityConfig {
+  @Bean
+  SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
+    return http
+      .requiresChannel(channel -> 
+          channel.anyRequest().requiresSecure())
+      .authorizeRequests(authorize ->
+          authorize.anyRequest().permitAll())
+      .build();
+    }
+}
+
+Also you can only add only add this code in your security configuration
+ >    @Override
+    protected void configure(HttpSecurity http) throws Exception {
+        super.configure(http);
+        http
+                .requiresChannel(channel ->
+                        channel.anyRequest().requiresSecure())
+}
+
+For more information about how to configure SSL in Spring Boot, you can have a look at the Reference Guide. If you want to find out which properties are available to configure SSL, you can refer to the definition in the code-base.
+
+Congratulations! You have successfully enabled HTTPS in your Spring Boot application! Give it a try: run the application, open your browser, visit https://localhost:8443, and check if everything works as it should.
+
+If you're using a self-signed certificate, you will probably get a security warning from the browser and need to authorize it to open the web page anyway.

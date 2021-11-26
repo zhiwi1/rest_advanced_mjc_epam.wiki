@@ -89,7 +89,8 @@ When using Spring Security, we can configure it to automatically block any reque
 
 Let's create a SecurityConfig class to gather the security policies and configure the application to require a secure channel for all requests. We can also temporarily authorize all requests so we can focus on testing the HTTPS behaviour rather than the user authentication strategy.
 
->  @Configuration
+```Java 
+@Configuration
 public class SecurityConfig {
   @Bean
   SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
@@ -101,6 +102,8 @@ public class SecurityConfig {
       .build();
     }
 }
+```
+ 
 
 
 Also you can only add only add this code in your security configuration

@@ -23,8 +23,6 @@ Throughout this tutorial, I'll use the following technologies and tools:
 3. keytool
 Keytool is a certificate management utility provided together with the JDK, so if you have the JDK installed, you should already have keytool available. To check it, try running the command keytool --help from your Terminal prompt. Note that if you are on Windows, you might need to launch it from the \bin folder. For more information about this utility, you can read the official documentation.
 
-On GitHub, you can find the source code for the application we are building in this tutorial.
-
 ### 1a. Generate a self-signed SSL certificate
 First of all, we need to generate a pair of cryptographic keys, use them to produce an SSL certificate and store it in a keystore. The keytool documentation defines a keystore as a database of "cryptographic keys, X.509 certificate chains, and trusted certificates".
 

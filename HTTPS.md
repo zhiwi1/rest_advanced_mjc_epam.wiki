@@ -61,15 +61,15 @@ Then, we configure the server to use our brand new keystore and enable HTTPS.
 
 Enable HTTPS in Spring Boot
 To enable HTTPS for our Spring Boot application, let's open our application.yml file (or application.properties) and define the following properties:
-` server:\n
-  ssl:\n
+ server:
+  ssl:
     key-store: classpath:keystore.p12
     key-store-password: password
     key-store-type: pkcs12
     key-alias: springboot
     key-password: password
   port: 8443
-`
+
 
 
 ### Configuring SSL in Spring Boot
@@ -114,3 +114,14 @@ For more information about how to configure SSL in Spring Boot, you can have a l
 Congratulations! You have successfully enabled HTTPS in your Spring Boot application! Give it a try: run the application, open your browser, visit https://localhost:8443, and check if everything works as it should.
 
 If you're using a self-signed certificate, you will probably get a security warning from the browser and need to authorize it to open the web page anyway.
+For localhost only
+Simply paste this in your chrome:
+
+chrome://flags/#allow-insecure-localhost
+You should see highlighted text saying: Allow invalid certificates for resources loaded from localhost
+
+Click Enable.
+
+-OR-
+
+Try typing: thisisunsafe anywhere on the window and the browser *should* let you visit the page.

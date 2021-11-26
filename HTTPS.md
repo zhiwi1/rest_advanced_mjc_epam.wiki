@@ -41,12 +41,13 @@ To create a PKCS12 keystore, and we should, the command is the following:
 
 Let's have a closer look at the command we just run:
 
-genkeypair: generates a key pair;
-alias: the alias name for the item we are generating;
-keyalg: the cryptographic algorithm to generate the key pair;
-keysize: the size of the key;
-storetype: the type of keystore;
-keystore: the name of the keystore;
-validity: validity number of days;
-storepass: a password for the keystore.
+* genkeypair: generates a key pair;
+* alias: the alias name for the item we are generating;
+* keyalg: the cryptographic algorithm to generate the key pair;
+* keysize: the size of the key;
+* storetype: the type of keystore;
+* keystore: the name of the keystore;
+* validity: validity number of days;
+* storepass: a password for the keystore.
+
 When running the previous command, we will be asked to input some information, but we are free to skip all of it (just press Return to skip an option). When asked if the information is correct, we should type yes. Finally, we hit return to use the keystore password as key password as well.

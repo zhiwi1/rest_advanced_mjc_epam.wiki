@@ -61,8 +61,8 @@ Then, we configure the server to use our brand new keystore and enable HTTPS.
 
 Enable HTTPS in Spring Boot
 To enable HTTPS for our Spring Boot application, let's open our application.yml file (or application.properties) and define the following properties:
-` server:
-  ssl:
+` server:\n
+  ssl:\n
     key-store: classpath:keystore.p12
     key-store-password: password
     key-store-type: pkcs12

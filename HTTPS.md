@@ -1,7 +1,7 @@
 ### Setting up HTTPS for Spring Boot requires two steps:
 
-__Getting an SSL certificate; 
-__Configuring SSL in Spring Boot. 
+__ Getting an SSL certificate; 
+__ Configuring SSL in Spring Boot. 
 We can generate an SSL certificate ourselves (self-signed certificate). Its use is intended just for development and testing purposes. In production, we should use a certificate issued by a trusted Certificate Authority (CA).
 
 In either case, we're going to see how to enable HTTPS in a Spring Boot application.
